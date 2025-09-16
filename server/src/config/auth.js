@@ -58,18 +58,19 @@ router.get("/auth/google/callback", async (req, res) => {
       user = result.rows[0];
     }
 
-    const token = jwt.sign({ id: userD._id, email: user.email }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, {
       expiresIn: "1h",
     });
     res.cookie("token", token, {
         maxAge: 7 * 60 * 60 * 1000,
-        sameSite: "none",
+        sameSite: "strict",
         secure: false,
         httpOnly: true
     });
     
 
-    res.json({ token, user });
+    res.redirect("http://localhost:3000/project")
+    // res.json({ token, user });
   } catch (err) {
     console.error(err.response?.data || err.message);
     res.status(500).send("Authentication failed");
