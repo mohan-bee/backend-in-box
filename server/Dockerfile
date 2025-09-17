@@ -1,12 +1,14 @@
-# Use official Postgres image
-FROM postgres:15
+FROM node:20-alpine
 
-# Optional: Set environment variables
-ENV POSTGRES_USER=admin
-ENV POSTGRES_PASSWORD=mohn11w1
-ENV POSTGRES_DB=postgres
+WORKDIR /app/backend
 
-# Expose default Postgres port
-EXPOSE 5432
+COPY package*.json ./
 
-# Use default entrypoint of Postgres image
+
+RUN npm install
+
+COPY . ./
+
+EXPOSE 8080
+
+CMD ["npm", "dev"]
