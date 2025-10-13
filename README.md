@@ -7,9 +7,15 @@ This application will return the endpoints that the user defined
 
 ## Tech Stack
 **Frontend:** Next.js
+
 **Backend:** Node.js, Fastify
+
 **Database:** Postgres SQL
+
 **Containerisation**: Docker
+
 **CI/CD**: Github Actions
+
 **Testing**: Jest
+
 **Cloud**: Aws
