@@ -1,12 +1,11 @@
 import React from 'react'
-import LoginPage from './login/page'
+import RootLayout from './layout'
 
 const page = () => {
-
   return (
-    <div>
-      <LoginPage />
-    </div>
+    <RootLayout>
+      <h1>Hello</h1>
+    </RootLayout>
   )
 }
 
